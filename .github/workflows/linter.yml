@@ -1,68 +1,328 @@
 ---
-#################################
-#################################
-## Super Linter GitHub Actions ##
-#################################
-#################################
 name: Lint Code Base
 
-#
 # Documentation:
 # https://docs.github.com/en/actions/learn-github-actions/workflow-syntax-for-github-actions
 #
+# Executable files: every tracked file that starts with a shebang must have the
+# Git mode 100755, and an executable file without a shebang fails the check.
+# If a mode is missing, the job repair-script-modes commits the fix to the
+# branch and starts this workflow again; the lint job only runs when the modes
+# are correct.
+#
+# Lint log: the lint job saves the log of Super-Linter, masks it with
+# helpers/mask-log.sh and the job report-lint publishes it as lint.log on the
+# branch ci-results, so that the findings can be read without opening the
+# Actions page. The top of lint.log lists the linters that failed with their
+# whole output (read from the JSON worker results of Super-Linter), then the
+# result lines, then other findings.
 
-permissions: read-all
-
-#############################
-# Start the job on all push #
-#############################
-on:
+on: # yamllint disable-line rule:truthy
   push:
+    branches-ignore: [master, main]
   pull_request:
     branches: [master, main]
+  workflow_dispatch:
 
-###############
-# Set the Job #
-###############
+permissions: {}
+
+concurrency:
+  group: lint-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  SCRIPT_MODE_CODE: |
+    import os
+    import subprocess
+    import sys
+
+    repair = os.environ.get("REPAIR_SCRIPT_MODES") == "1"
+    raw = subprocess.check_output(["git", "ls-files", "--stage", "-z"])
+    changes = []
+    missing = []
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        metadata, raw_path = entry.split(b"\t", 1)
+        mode, _, stage = metadata.split()
+        if stage != b"0":
+            raise SystemExit("Unmerged index; refusing permission changes")
+        if mode not in (b"100644", b"100755"):
+            continue
+        path = os.fsdecode(raw_path)
+        if os.path.islink(path) or not os.path.isfile(path):
+            raise SystemExit("Working tree file is not regular: " + path)
+        with open(path, "rb") as stream:
+            shebang = stream.read(2) == b"#!"
+        if shebang and mode != b"100755":
+            changes.append(path)
+        elif mode == b"100755" and not shebang:
+            missing.append(path)
+    for path in changes:
+        if repair:
+            os.chmod(path, os.stat(path).st_mode | 0o111)
+            subprocess.run(["git", "update-index", "--chmod=+x", "--", path], check=True)
+        print(("Fixed " if repair else "Expected 100755: ") + repr(path))
+    for path in missing:
+        print("Executable without shebang: " + repr(path))
+    print(f"Shebang mode audit: {len(changes)} " + ("fixed" if repair else "incorrect") + f", {len(missing)} without shebang")
+    if missing:
+        sys.exit(1)
+    report = os.environ.get("MODE_CHECK_OUTPUT")
+    if report:
+        with open(report, "a", encoding="utf-8") as stream:
+            stream.write("correct=" + ("false" if changes else "true") + "\n")
+        sys.exit(0)
+    sys.exit(0 if repair or not changes else 1)
+
 jobs:
-  build:
-    # Name the Job
-    name: Lint Code Base
-    # Set the agent to run on
+  check-permissions:
+    name: Check executable permissions
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      sha: ${{ steps.checkout.outputs.commit }}
+      correct: ${{ steps.check.outputs.correct }}
+    steps:
+      - name: Check out the exact submitted commit without write credentials
+        id: checkout
+        uses: actions/checkout@main # zizmor: ignore[unpinned-uses] -- intentionally track main
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the modes of the files with a shebang
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          REPAIR_SCRIPT_MODES=0 MODE_CHECK_OUTPUT="$GITHUB_OUTPUT" python3 -c "$SCRIPT_MODE_CODE"
+      - name: Report a fork mismatch that cannot be repaired automatically
+        if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && steps.check.outputs.correct == 'false' }}
+        run: |
+          echo 'Fork file modes are incorrect; the contributor has to fix the branch. No write token is granted.' >&2
+          exit 1
 
-    ############################################
-    # Grant status permission for MULTI_STATUS #
-    ############################################
+  repair-script-modes:
+    name: Repair and commit executable permissions
+    needs: check-permissions
+    if: ${{ needs.check-permissions.outputs.correct == 'false' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Check out the exact commit that was checked
+        uses: actions/checkout@main # zizmor: ignore[unpinned-uses] -- intentionally track main
+        with:
+          ref: ${{ needs.check-permissions.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Repair the modes and commit them to the branch
+        shell: bash
+        env:
+          TARGET_BRANCH: ${{ github.head_ref || github.ref_name }}
+          CHECKED_SHA: ${{ needs.check-permissions.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          test "$(git rev-parse HEAD)" = "$CHECKED_SHA"
+          git fetch "$remote" "refs/heads/$TARGET_BRANCH"
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$CHECKED_SHA" ]]; then
+            echo 'The branch moved after the check; a newer run takes over.'
+            exit 0
+          fi
+          REPAIR_SCRIPT_MODES=1 python3 -c "$SCRIPT_MODE_CODE"
+          if git diff --cached --quiet; then
+            echo 'No changes to commit.'
+            exit 0
+          fi
+          git diff --cached --numstat | awk '$1 != 0 || $2 != 0 { bad = 1 } END { exit bad }'
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Apply the executable mode of files with a shebang'
+          git push "$remote" "HEAD:refs/heads/$TARGET_BRANCH"
+          # Pushes with the workflow token start no workflows, so start the linter
+          gh workflow run linter.yml --repo "$GITHUB_REPOSITORY" --ref "$TARGET_BRANCH"
+
+  lint:
+    name: Lint Code Base
+    needs: check-permissions
+    if: ${{ needs.check-permissions.outputs.correct == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       packages: read
+      # MULTI_STATUS needs the status permission
       statuses: write
-
-    ##################
-    # Load all steps #
-    ##################
     steps:
-      ##########################
-      # Checkout the code base #
-      ##########################
       - name: Checkout Code
         uses: actions/checkout@main # zizmor: ignore[unpinned-uses] -- intentionally track main
         with:
-          # Full git history is needed to get a proper
-          # list of changed files within `super-linter`
+          ref: ${{ needs.check-permissions.outputs.sha }}
+          # Full git history is needed to get a proper list of changed files
           fetch-depth: 0
           persist-credentials: false
-
-      ################################
-      # Run Linter against code base #
-      ################################
+      - name: Fetch the merge commit of the pull request
+        # Super-Linter reads GITHUB_SHA, which is the merge commit that GitHub
+        # builds for a pull request. The checkout above is the exact head commit,
+        # so the merge commit is not in it and Super-Linter stops.
+        if: ${{ github.event_name == 'pull_request' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c http.extraheader="$header" fetch --no-tags origin "$MERGE_SHA"
+          git cat-file -e "$MERGE_SHA^{commit}"
       - name: Lint Code Base
         uses: super-linter/super-linter@latest # zizmor: ignore[unpinned-uses] -- intentionally track latest
         env:
           VALIDATE_ALL_CODEBASE: false
           VALIDATE_TRIVY: false
-          # Change to 'master' if your main branch differs
           DEFAULT_BRANCH: main
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANSIBLE_DIRECTORY: .
+          # The read-only token of pull requests cannot comment (HTTP 403)
+          ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: false
+          # Save the log, the output of every linter and the summary in the
+          # workspace; the next step masks and uploads them
+          CREATE_LOG_FILE: true
+          SAVE_SUPER_LINTER_OUTPUT: true
+          SAVE_SUPER_LINTER_SUMMARY: true
+      - name: Mask and collect the Super-Linter log
+        if: ${{ always() }}
+        shell: bash
+        # Only the masked log is uploaded; if masking fails, nothing of the raw log is published.
+        # The Actions shell exits on the first error by default, so set +e keeps the step going.
+        run: |
+          set +e
+          set -u
+          # Super-Linter runs as root and leaves its files owned by root
+          sudo chown -R "$(id -u):$(id -g)" . 2>/dev/null
+          mkdir -p lint-result
+          : > lint-result/raw.log
+          for file in super-linter.log super-linter-summary.md; do
+            if [[ -f "$file" ]]; then
+              printf '\n=== %s ===\n' "$file" >> lint-result/raw.log
+              cat "$file" >> lint-result/raw.log
+            fi
+          done
+          if [[ -d super-linter-output ]]; then
+            while IFS= read -r -d '' file; do
+              printf '\n=== %s ===\n' "$file" >> lint-result/raw.log
+              cat "$file" >> lint-result/raw.log
+            done < <(find super-linter-output -type f -print0 | sort -z)
+          fi
+          esc="$(printf '\033')"
+          sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" lint-result/raw.log > lint-result/plain.log
+          if ! bash helpers/mask-log.sh < lint-result/plain.log > lint-result/masked.log; then
+            echo 'masking failed, log withheld' > lint-result/masked.log
+          fi
+          python3 - <<'PY' > lint-result/failed.raw 2>&1
+          import json
+          import pathlib
+
+          root = pathlib.Path("super-linter-output")
+
+
+          def records(text):
+              try:
+                  data = json.loads(text)
+              except ValueError:
+                  data = []
+                  for line in text.splitlines():
+                      line = line.strip()
+                      if line.startswith("{"):
+                          try:
+                              data.append(json.loads(line))
+                          except ValueError:
+                              pass
+              if isinstance(data, dict):
+                  data = [data]
+              return [item for item in data if isinstance(item, dict)]
+
+
+          for path in sorted(root.rglob("super-linter-worker-results-*.json")):
+              for item in records(path.read_text(errors="replace")):
+                  if str(item.get("Exitval", 0)) != "0":
+                      print("=== FAILED " + str(item.get("Command")) + " exit " + str(item.get("Exitval")))
+                      print(item.get("Stdout") or "")
+                      print(item.get("Stderr") or "")
+          PY
+          sed -E "s/${esc}\[[0-9;]*[A-Za-z]//g" lint-result/failed.raw > lint-result/failed.plain
+          if ! bash helpers/mask-log.sh < lint-result/failed.plain > lint-result/failed.log; then
+            echo 'masking failed, output withheld' > lint-result/failed.log
+          fi
+          {
+            echo '=== Excerpt: failed linters and their output ==='
+            head -n 600 lint-result/failed.log
+            echo
+            echo '=== Excerpt: Super-Linter result lines ==='
+            grep -n -i -e 'super-linter summary' -e 'linted successfully' -e 'failed checks:' lint-result/masked.log | grep -v '^[0-9]*:{' | head -n 60
+            echo
+            echo '=== Excerpt: other findings, warnings last ==='
+            grep -n -i -e error -e fail -e violation -e warn lint-result/masked.log | grep -v '^[0-9]*:{' | head -n 100
+            echo
+            echo '=== Full log (masked) ==='
+            cat lint-result/masked.log
+          } > lint-result/lint.log
+          exit 0
+      - name: Upload the masked lint log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@main # zizmor: ignore[unpinned-uses] -- intentionally track main
+        with:
+          name: lint-log
+          path: lint-result/lint.log
+          if-no-files-found: warn
+
+  report-lint:
+    name: Publish the lint log on the ci-results branch
+    needs: [check-permissions, lint]
+    # Pull requests from forks only get a read-only token
+    if: ${{ always() && needs.lint.result != 'skipped' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Download the lint log
+        uses: actions/download-artifact@main # zizmor: ignore[unpinned-uses] -- intentionally track main
+        with:
+          name: lint-log
+          path: result
+      - name: Push the lint log to the ci-results branch
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINT_RESULT: ${{ needs.lint.result }}
+          COMMIT_SHA: ${{ needs.check-permissions.outputs.sha }}
+          BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -eu
+          git init -q publish
+          cd publish
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -q -b ci-results
+          {
+            echo "result of the lint job: ${LINT_RESULT}"
+            echo "linted commit: ${COMMIT_SHA}"
+            echo "branch: ${BRANCH_NAME}"
+            echo "event: ${EVENT_NAME}"
+            echo "run: ${RUN_URL}"
+            echo
+            cat ../result/lint.log
+          } > lint.log
+          git add lint.log
+          git commit -q -m "Lint results of ${COMMIT_SHA}"
+          git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
