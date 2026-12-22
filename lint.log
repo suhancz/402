@@ -1,0 +1,535 @@
+result of the lint job: success
+linted commit: cf7dfc639172ba4231e78bced33bd3bde0cd179c
+branch: dependabot/pip/pypdf-7.2.0
+event: pull_request
+run: https://github.com/suhancz/402/actions/runs/51180059203
+
+=== Excerpt: failed linters and their output ===
+
+=== Excerpt: Super-Linter result lines ===
+185:Passed checks: 88, Failed checks: 0, Skipped checks: 0
+230:2026-12-22 22:00:14 [NOTICE]   All files and directories linted successfully
+233:# Super-linter summary
+247:All files and directories linted successfully
+341:Passed checks: 88, Failed checks: 0, Skipped checks: 0
+
+=== Excerpt: other findings, warnings last ===
+139:2026-12-22 21:59:59 [WARN]   Git commit message validation with commitlint is enabled, but no commitlint configuration file is available. Disabling commitlint. To suppress this message, either disable Git commit validation by setting VALIDATE_GIT_COMMITLINT to false in your Super-linter configuration, or provide a commitlint configuration file.
+144:2026-12-22 22:00:02 [WARN]   Black and Ruff are both enabled, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+145:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for CSS, SCSS, and SASS files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+146:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for GraphQL files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+147:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for HTML files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+148:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JavaScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+149:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSON files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+150:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSONC and JSON5 files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+151:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+152:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for TypeScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+153:2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for Vue files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+154:2026-12-22 22:00:02 [WARN]   Biome lint and Stylelint are both enabled for CSS, SCSS, and SASS files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+155:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JavaScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+156:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSON files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+157:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSONC and JSON5 files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+158:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+159:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for TSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+160:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for TypeScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+161:2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for Vue files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+167:/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+168:  _warnings.warn(self.warn_message, ResourceWarning)
+185:Passed checks: 88, Failed checks: 0, Skipped checks: 0
+322:/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+323:  _warnings.warn(self.warn_message, ResourceWarning)
+341:Passed checks: 88, Failed checks: 0, Skipped checks: 0
+
+=== Full log (masked) ===
+
+=== super-linter.log ===
+2026-12-22 21:59:56 [INFO]   --------------------------------------------------------------------------------
+
+                              /@@#///////@@/(@//@%/(@.@(       @@
+                          @@//////////////////////////////#*  @@@
+                        @////@//(///////////@@@@@///@//@/@**//@@(
+                      @///////@///////////////@@@@    (           @,
+                     @/(&/@////////////////////                     @
+                    @////////////////////////@@                      @
+                  @%////////(//////////%/////&@            @@       *,@           ______________
+             @@@@@/@/#/////(&//////////////////                       .@         /              \
+        *@@@@@.    .%///(//@//////////////////&.   .@@,                 @%      / Don't mind me  \
+      @@%           .&@&&/@.@//&/////(//////////    @@@@@@@@@         .. &@    / I'm just looking \
+    @@%               @@@@@   @&/////////////////#   @/       V  @@/ ,@@@ @   <  for some trash... |
+@@@%                   @@@@        .%@@@@//////#@ @   @@         @     .,.     \__________________/
+                                          @@@/@(  (@@@@% @/\      %
+                                           @@@@(    .     .@@/\   #
+                                             @                  %@%
+
+--------------------------------------------------------------------------------
+2026-12-22 21:59:56 [INFO]   ---------------------------------------------
+2026-12-22 21:59:56 [INFO]    Super-linter
+2026-12-22 21:59:56 [INFO]    - Image Creation Date: 2026-10-01T14:41:33Z
+2026-12-22 21:59:56 [INFO]    - Image Revision: 2da136927bd4a73596db63044b504547c62cb854
+2026-12-22 21:59:56 [INFO]    - Image Version: 9.0.0
+2026-12-22 21:59:56 [INFO]   ---------------------------------------------
+2026-12-22 21:59:56 [INFO]   ---------------------------------------------
+2026-12-22 21:59:56 [INFO]    Super-Linter source code can be found at:
+2026-12-22 21:59:56 [INFO]    - https://github.com/super-linter/super-linter
+2026-12-22 21:59:56 [INFO]   ---------------------------------------------
+2026-12-22 21:59:56 [INFO]   - Validating changed files in code base...
+2026-12-22 21:59:56 [INFO]   This version of Super-linter includes the following tools:
+[ANSIBLE] ansible-lint: 26.8.0
+[ARM] arm-ttk: 0.27
+[BASH] shellcheck: 0.11.0
+[BASH_EXEC] bash-exec: Version command not supported
+[BIOME_FORMAT] biome: 2.5.14
+[BIOME_LINT] biome: 2.5.14
+[CHECKOV] checkov: 3.3.19
+[CLANG_FORMAT] clang-format: 22.1.3
+[CLOJURE] clj-kondo: v2026.08.04
+[CLOUDFORMATION] cfn-lint: 1.56.3
+[COFFEESCRIPT] coffeelint: 5.2.11
+[CPP] cpplint: 2.0.2
+[CSHARP] dotnet: 10.0.401
+[CSS] stylelint: 17.15.0
+[CSS_PRETTIER] prettier: 3.9.8
+[DART] dart: 3.13.4
+[DOCKERFILE_HADOLINT] hadolint: 2.15.1
+[DOTNET_SLN_FORMAT_ANALYZERS] dotnet: 10.0.401
+[DOTNET_SLN_FORMAT_STYLE] dotnet: 10.0.401
+[DOTNET_SLN_FORMAT_WHITESPACE] dotnet: 10.0.401
+[EDITORCONFIG] editorconfig-checker: v4.0.2
+[ENV] dotenv-linter: 4.0.0
+[GITHUB_ACTIONS] actionlint: 1.7.12
+[GITHUB_ACTIONS_ZIZMOR] zizmor: 1.30.1
+[GITLEAKS] gitleaks: v8.30.1
+[GIT_COMMITLINT] commitlint: @commitlint/cli@21.2.3
+[GIT_MERGE_CONFLICT_MARKERS] git-merge-conflict-markers: 1.0.0
+[GOOGLE_JAVA_FORMAT] google-java-format: 1.36.1
+[GO] golangci-lint: 2.13.2
+[GO_MODULES] golangci-lint: 2.13.2
+[GO_RELEASER] goreleaser: 2.18.2
+[GRAPHQL_PRETTIER] prettier: 3.9.8
+[GROOVY] npm-groovy-lint: 18.0.0
+[HTML] htmlhint: 1.9.2
+[HTML_PRETTIER] prettier: 3.9.8
+[JAVASCRIPT_ES] eslint: v9.39.4
+[JAVASCRIPT_PRETTIER] prettier: 3.9.8
+[JAVA] checkstyle: 14.1.0
+[JSCPD] jscpd: 5.3.0
+[JSONC] eslint: v9.39.4
+[JSONC_PRETTIER] prettier: 3.9.8
+[JSON] eslint: v9.39.4
+[JSON_PRETTIER] prettier: 3.9.8
+[JSX] eslint: v9.39.4
+[JSX_PRETTIER] prettier: 3.9.8
+[KOTLIN] ktlint: 1.8.0
+[KUBERNETES_KUBECONFORM] kubeconform: v0.8.0
+[LATEX] chktex: v1.7.10
+[LUA] lua: 5.4.8
+[MARKDOWN] markdownlint: 0.49.1
+[MARKDOWN_PRETTIER] prettier: 3.9.8
+[NATURAL_LANGUAGE] textlint: v15.8.0
+[OPENAPI] spectral: 6.16.3
+[PERL] perl: (v5.42.2)
+[PHP_BUILTIN] php: 8.5.11
+[PHP_PHPCS] phpcs: 4.0.4
+[PHP_PHPSTAN] phpstan: 2.2.16
+[PHP_PSALM] psalm: 6.18.1@79465b8dc674127f442ae31ea114c11bc4dd7ed6
+[POWERSHELL] pwsh: 7.6.6
+[PRE_COMMIT] pre-commit: 4.6.2
+[PROTOBUF] protolint: 0.57.0(6da4902)
+[PYTHON_BLACK] black: 26.5.1
+[PYTHON_FLAKE8] flake8: 7.3.0
+[PYTHON_ISORT] isort: 9.0.1
+[PYTHON_MYPY] mypy: 2.3.1
+[PYTHON_PYLINT] pylint: 4.0.8
+[PYTHON_RUFF] ruff: 0.16.8
+[PYTHON_RUFF_FORMAT] ruff: 0.16.8
+[RENOVATE] renovate-config-validator: 44.114.1
+[RUBY] rubocop: 1.91.0
+[RUST_2015] rustfmt: 1.9.0
+[RUST_2018] rustfmt: 1.9.0
+[RUST_2021] rustfmt: 1.9.0
+[RUST_2024] rustfmt: 1.9.0
+[RUST_CLIPPY] clippy: 0.1.96
+[R] R: 4.6.0
+[SCALAFMT] scalafmt: 3.11.5
+[SHELL_SHFMT] shfmt: v3.14.1
+[SNAKEMAKE_LINT] snakemake: 9.27.0
+[SNAKEMAKE_SNAKEFMT] snakefmt: 2.0.3
+[SPELL_CODESPELL] codespell: 2.4.3
+[SQLFLUFF] sqlfluff: 4.3.0
+[STATES] asl-validator: 4.0.0
+[TERRAFORM_FMT] terraform: 1.16.3
+[TERRAFORM_TFLINT] tflint: 0.64.0
+[TERRAGRUNT] terragrunt: v1.1.4
+[TRIVY] trivy: 0.74.0
+[TSX] eslint: v9.39.4
+[TYPESCRIPT_ES] eslint: v9.39.4
+[TYPESCRIPT_PRETTIER] prettier: 3.9.8
+[VUE] eslint: v9.39.4
+[VUE_PRETTIER] prettier: 3.9.8
+[XML] xmllint: 21309
+[YAML] yamllint: 1.38.0
+[YAML_PRETTIER] prettier: 3.9.8
+2026-12-22 21:59:56 [INFO]   The default branch for this repository is set to: main
+2026-12-22 21:59:56 [INFO]   The main branch doesn't exist in /github/workspace
+2026-12-22 21:59:56 [INFO]   main doesn't exist, however origin/main exists. Setting DEFAULT_BRANCH to: origin/main
+2026-12-22 21:59:56 [INFO]   Successfully found GITHUB_EVENT_PATH: /github/workflow/event.json]
+2026-12-22 21:59:56 [INFO]   Successfully found GITHUB_SHA: 6440ceb5144b31fcdd42da9296eb0dd303b589b3
+2026-12-22 21:59:57 [INFO]   Successfully found GITHUB_TOKEN.
+2026-12-22 21:59:57 [INFO]   Successfully found GITHUB_REPOSITORY: suhancz/402
+2026-12-22 21:59:57 [INFO]   Successfully found GITHUB_RUN_ID 51180059203
+2026-12-22 21:59:57 [INFO]   --------------------------------------------
+2026-12-22 21:59:57 [INFO]   Validating the configuration
+2026-12-22 21:59:59 [WARN]   Git commit message validation with commitlint is enabled, but no commitlint configuration file is available. Disabling commitlint. To suppress this message, either disable Git commit validation by setting VALIDATE_GIT_COMMITLINT to false in your Super-linter configuration, or provide a commitlint configuration file.
+2026-12-22 21:59:59 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.markdown-lint.yml) exists
+2026-12-22 22:00:00 [INFO]   User-provided configuration file (/github/workspace/.github/linters/.flake8) exists
+2026-12-22 22:00:01 [INFO]   Building the list of files and directories to check
+2026-12-22 22:00:02 [INFO]   Successfully gathered list of files...
+2026-12-22 22:00:02 [WARN]   Black and Ruff are both enabled, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for CSS, SCSS, and SASS files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for GraphQL files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for HTML files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JavaScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSON files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSONC and JSON5 files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for JSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for TypeScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome format and Prettier are both enabled for Vue files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and Stylelint are both enabled for CSS, SCSS, and SASS files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JavaScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSON files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSONC and JSON5 files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for JSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for TSX files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for TypeScript files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:02 [WARN]   Biome lint and ESLint are both enabled for Vue files, and might conflict with each other. To avoid potential conflicts, keep only one of the two enabled, and disable the other.
+2026-12-22 22:00:08 [INFO]   ----------------------------------------------
+2026-12-22 22:00:08 [INFO]   ----------------------------------------------
+2026-12-22 22:00:08 [NOTICE]   Successfully linted ANSIBLE
+2026-12-22 22:00:08 [INFO]   Stderr contents for ANSIBLE:
+------
+/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+------
+2026-12-22 22:00:09 [NOTICE]   Successfully linted BIOME_FORMAT
+2026-12-22 22:00:09 [INFO]   Stdout contents for BIOME_FORMAT:
+------
+Checked 0 files in 2ms. No fixes applied.
+------
+2026-12-22 22:00:09 [NOTICE]   Successfully linted BIOME_LINT
+2026-12-22 22:00:09 [INFO]   Stdout contents for BIOME_LINT:
+------
+Checked 0 files in 1514µs. No fixes applied.
+------
+2026-12-22 22:00:10 [NOTICE]   Successfully linted CHECKOV
+2026-12-22 22:00:10 [INFO]   Stdout contents for CHECKOV:
+------
+github_actions scan results:
+
+Passed checks: 88, Failed checks: 0, Skipped checks: 0
+------
+2026-12-22 22:00:11 [NOTICE]   Successfully linted GITLEAKS
+2026-12-22 22:00:11 [INFO]   Stderr contents for GITLEAKS:
+------
+10:00PM INF scanned ~75 bytes (75 bytes) in 2.91ms
+10:00PM INF no leaks found
+------
+2026-12-22 22:00:11 [NOTICE]   Successfully linted GIT_MERGE_CONFLICT_MARKERS
+2026-12-22 22:00:11 [INFO]   Stdout contents for GIT_MERGE_CONFLICT_MARKERS:
+------
+No merge conflicts found in /github/workspace/requirements.txt
+------
+2026-12-22 22:00:12 [NOTICE]   Successfully linted JSCPD
+2026-12-22 22:00:12 [INFO]   Stdout contents for JSCPD:
+------
+No duplicates found.
+┌──────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
+│ Format   │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ bash     │ 9              │ 694         │ 2543         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ less     │ 1              │ 43          │ 98           │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ markdown │ 1              │ 231         │ 2772         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ perl     │ 1              │ 168         │ 662          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ python   │ 1              │ 298         │ 1469         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ text     │ 1              │ 70          │ 136          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ yaml     │ 2              │ 366         │ 2368         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ Total:   │ 16             │ 1870        │ 10048        │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+└──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
+Found 0 clones.
+time: 40.498ms
+------
+2026-12-22 22:00:12 [INFO]   Stderr contents for JSCPD:
+------
+Using config from /action/lib/.automation/.jscpd.json
+------
+2026-12-22 22:00:12 [NOTICE]   Successfully linted PRE_COMMIT
+2026-12-22 22:00:13 [NOTICE]   Successfully linted SPELL_CODESPELL
+2026-12-22 22:00:14 [NOTICE]   All files and directories linted successfully
+
+=== super-linter-output/super-linter-summary.md ===
+# Super-linter summary
+
+| Language                   | Validation result |
+| -------------------------- | ----------------- |
+| ANSIBLE                    | Pass ✅           |
+| BIOME_FORMAT               | Pass ✅           |
+| BIOME_LINT                 | Pass ✅           |
+| CHECKOV                    | Pass ✅           |
+| GITLEAKS                   | Pass ✅           |
+| GIT_MERGE_CONFLICT_MARKERS | Pass ✅           |
+| JSCPD                      | Pass ✅           |
+| PRE_COMMIT                 | Pass ✅           |
+| SPELL_CODESPELL            | Pass ✅           |
+
+All files and directories linted successfully
+
+For more information, see the [GitHub Actions workflow run](https://github.com/suhancz/402/actions/runs/51180059203)
+
+Powered by [Super-linter](https://github.com/super-linter/super-linter)\
+Super-linter revision: `2da136927bd4a73596db63044b504547c62cb854`\
+Super-linter version: `9.0.0`
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-ANSIBLE ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-BIOME_FORMAT ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-BIOME_LINT ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-CHECKOV ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-GITLEAKS ===
+/github/workspace/requirements.txt
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-GIT_COMMITLINT ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-GIT_MERGE_CONFLICT_MARKERS ===
+/github/workspace/requirements.txt
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-JSCPD ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-PRE_COMMIT ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-SPELL_CODESPELL ===
+/github/workspace/requirements.txt
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-TRIVY ===
+/github/workspace
+
+=== super-linter-output/super-linter/super-linter-file-arrays/file-array-TXT ===
+/github/workspace/requirements.txt
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-ANSIBLE ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-BIOME_FORMAT ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-BIOME_LINT ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-CHECKOV ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-GITLEAKS ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-GIT_MERGE_CONFLICT_MARKERS ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-JSCPD ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-PRE_COMMIT ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-command-exit-code-SPELL_CODESPELL ===
+0
+
+=== super-linter-output/super-linter/super-linter-parallel-results-build-file-list.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.128, "JobRuntime": 0.075, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false BuildFileArrays /github/workspace/requirements.txt /github/workspace", "V": [ "/github/workspace/requirements.txt","/github/workspace" ], "Stdout": "", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-parallel-stderr-ANSIBLE ===
+/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>
+  _warnings.warn(self.warn_message, ResourceWarning)
+
+=== super-linter-output/super-linter/super-linter-parallel-stderr-GITLEAKS ===
+10:00PM INF scanned ~75 bytes (75 bytes) in 2.91ms
+10:00PM INF no leaks found
+
+=== super-linter-output/super-linter/super-linter-parallel-stderr-JSCPD ===
+Using config from /action/lib/.automation/.jscpd.json
+
+=== super-linter-output/super-linter/super-linter-parallel-stdout-BIOME_FORMAT ===
+Checked 0 files in 2ms. No fixes applied.
+
+=== super-linter-output/super-linter/super-linter-parallel-stdout-BIOME_LINT ===
+Checked 0 files in 1514µs. No fixes applied.
+
+=== super-linter-output/super-linter/super-linter-parallel-stdout-CHECKOV ===
+github_actions scan results:
+
+Passed checks: 88, Failed checks: 0, Skipped checks: 0
+
+=== super-linter-output/super-linter/super-linter-parallel-stdout-GIT_MERGE_CONFLICT_MARKERS ===
+No merge conflicts found in /github/workspace/requirements.txt
+
+=== super-linter-output/super-linter/super-linter-parallel-stdout-JSCPD ===
+No duplicates found.
+┌──────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐
+│ Format   │ Files analyzed │ Total lines │ Total tokens │ Clones found │ Duplicated lines │ Duplicated tokens │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ bash     │ 9              │ 694         │ 2543         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ less     │ 1              │ 43          │ 98           │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ markdown │ 1              │ 231         │ 2772         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ perl     │ 1              │ 168         │ 662          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ python   │ 1              │ 298         │ 1469         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ text     │ 1              │ 70          │ 136          │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ yaml     │ 2              │ 366         │ 2368         │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
+│ Total:   │ 16             │ 1870        │ 10048        │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
+└──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
+Found 0 clones.
+time: 40.498ms
+
+=== super-linter-output/super-linter/super-linter-results.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.492, "JobRuntime": 5.424, "Send": 0, "Receive": 350, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ANSIBLE \"false\"", "V": [ "ANSIBLE" ], "Stdout": "2026-12-22 22:00:02 [INFO]   Linting ANSIBLE items...\u000a2026-12-22 22:00:07 [INFO]   ANSIBLE linted successfully\u000a2026-12-22 22:00:07 [INFO]   Command stderr for ANSIBLE:\u000a------\u000a/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>\u000a  _warnings.warn(self.warn_message, ResourceWarning)\u000a------\u000a", "Stderr": "" }
+{ "Seq": 2, "Host": ":", "Starttime": 1797976802.495, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ARM \"false\"", "V": [ "ARM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 3, "Host": ":", "Starttime": 1797976802.498, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH \"false\"", "V": [ "BASH" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 4, "Host": ":", "Starttime": 1797976802.502, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BASH_EXEC \"false\"", "V": [ "BASH_EXEC" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 5, "Host": ":", "Starttime": 1797976802.546, "JobRuntime": 0.569, "Send": 0, "Receive": 239, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_FORMAT \"false\"", "V": [ "BIOME_FORMAT" ], "Stdout": "2026-12-22 22:00:02 [INFO]   Linting BIOME_FORMAT items...\u000a2026-12-22 22:00:03 [INFO]   BIOME_FORMAT linted successfully\u000a2026-12-22 22:00:03 [INFO]   Command stdout for BIOME_FORMAT:\u000a------\u000aChecked 0 files in 2ms. No fixes applied.\u000a------\u000a", "Stderr": "" }
+{ "Seq": 6, "Host": ":", "Starttime": 1797976802.554, "JobRuntime": 0.565, "Send": 0, "Receive": 237, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase BIOME_LINT \"false\"", "V": [ "BIOME_LINT" ], "Stdout": "2026-12-22 22:00:02 [INFO]   Linting BIOME_LINT items...\u000a2026-12-22 22:00:03 [INFO]   BIOME_LINT linted successfully\u000a2026-12-22 22:00:03 [INFO]   Command stdout for BIOME_LINT:\u000a------\u000aChecked 0 files in 1514µs. No fixes applied.\u000a------\u000a", "Stderr": "" }
+{ "Seq": 7, "Host": ":", "Starttime": 1797976802.559, "JobRuntime": 5.900, "Send": 0, "Receive": 267, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CHECKOV \"false\"", "V": [ "CHECKOV" ], "Stdout": "2026-12-22 22:00:02 [INFO]   Linting CHECKOV items...\u000a2026-12-22 22:00:08 [INFO]   CHECKOV linted successfully\u000a2026-12-22 22:00:08 [INFO]   Command stdout for CHECKOV:\u000a------\u000agithub_actions scan results:\u000a\u000aPassed checks: 88, Failed checks: 0, Skipped checks: 0\u000a------\u000a", "Stderr": "" }
+{ "Seq": 8, "Host": ":", "Starttime": 1797976803.119, "JobRuntime": 0.054, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLANG_FORMAT \"false\"", "V": [ "CLANG_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 9, "Host": ":", "Starttime": 1797976803.124, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOUDFORMATION \"false\"", "V": [ "CLOUDFORMATION" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 10, "Host": ":", "Starttime": 1797976803.177, "JobRuntime": 0.053, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CLOJURE \"false\"", "V": [ "CLOJURE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 11, "Host": ":", "Starttime": 1797976803.195, "JobRuntime": 0.061, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase COFFEESCRIPT \"false\"", "V": [ "COFFEESCRIPT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 12, "Host": ":", "Starttime": 1797976803.237, "JobRuntime": 0.055, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CPP \"false\"", "V": [ "CPP" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 13, "Host": ":", "Starttime": 1797976803.260, "JobRuntime": 0.053, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSHARP \"false\"", "V": [ "CSHARP" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 14, "Host": ":", "Starttime": 1797976803.297, "JobRuntime": 0.058, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS \"false\"", "V": [ "CSS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 15, "Host": ":", "Starttime": 1797976803.319, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase CSS_PRETTIER \"false\"", "V": [ "CSS_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 16, "Host": ":", "Starttime": 1797976803.360, "JobRuntime": 0.054, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DART \"false\"", "V": [ "DART" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 17, "Host": ":", "Starttime": 1797976803.384, "JobRuntime": 0.053, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOCKERFILE_HADOLINT \"false\"", "V": [ "DOCKERFILE_HADOLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 18, "Host": ":", "Starttime": 1797976803.419, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_ANALYZERS \"false\"", "V": [ "DOTNET_SLN_FORMAT_ANALYZERS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 19, "Host": ":", "Starttime": 1797976803.443, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_STYLE \"false\"", "V": [ "DOTNET_SLN_FORMAT_STYLE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 20, "Host": ":", "Starttime": 1797976803.472, "JobRuntime": 0.055, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase DOTNET_SLN_FORMAT_WHITESPACE \"false\"", "V": [ "DOTNET_SLN_FORMAT_WHITESPACE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 21, "Host": ":", "Starttime": 1797976803.499, "JobRuntime": 0.054, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase EDITORCONFIG \"false\"", "V": [ "EDITORCONFIG" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 22, "Host": ":", "Starttime": 1797976803.532, "JobRuntime": 0.050, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase ENV \"false\"", "V": [ "ENV" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 23, "Host": ":", "Starttime": 1797976803.558, "JobRuntime": 0.057, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS \"false\"", "V": [ "GITHUB_ACTIONS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 24, "Host": ":", "Starttime": 1797976803.588, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITHUB_ACTIONS_ZIZMOR \"false\"", "V": [ "GITHUB_ACTIONS_ZIZMOR" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 25, "Host": ":", "Starttime": 1797976803.620, "JobRuntime": 0.466, "Send": 0, "Receive": 315, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GITLEAKS \"false\"", "V": [ "GITLEAKS" ], "Stdout": "2026-12-22 22:00:03 [INFO]   Linting GITLEAKS items...\u000a2026-12-22 22:00:04 [INFO]   GITLEAKS linted successfully\u000a2026-12-22 22:00:04 [INFO]   Command stderr for GITLEAKS:\u000a------\u000a\u001b[90m10:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~75 bytes (75 bytes) in 2.91ms\u001b[0m\u000a\u001b[90m10:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\u000a------\u000a", "Stderr": "" }
+{ "Seq": 26, "Host": ":", "Starttime": 1797976803.653, "JobRuntime": 0.032, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_COMMITLINT \"false\"", "V": [ "GIT_COMMITLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 27, "Host": ":", "Starttime": 1797976803.691, "JobRuntime": 0.446, "Send": 0, "Receive": 302, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GIT_MERGE_CONFLICT_MARKERS \"false\"", "V": [ "GIT_MERGE_CONFLICT_MARKERS" ], "Stdout": "2026-12-22 22:00:03 [INFO]   Linting GIT_MERGE_CONFLICT_MARKERS items...\u000a2026-12-22 22:00:04 [INFO]   GIT_MERGE_CONFLICT_MARKERS linted successfully\u000a2026-12-22 22:00:04 [INFO]   Command stdout for GIT_MERGE_CONFLICT_MARKERS:\u000a------\u000aNo merge conflicts found in /github/workspace/requirements.txt\u000a------\u000a", "Stderr": "" }
+{ "Seq": 28, "Host": ":", "Starttime": 1797976804.090, "JobRuntime": 0.042, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO \"false\"", "V": [ "GO" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 29, "Host": ":", "Starttime": 1797976804.137, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_MODULES \"false\"", "V": [ "GO_MODULES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 30, "Host": ":", "Starttime": 1797976804.140, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GO_RELEASER \"false\"", "V": [ "GO_RELEASER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 31, "Host": ":", "Starttime": 1797976804.188, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GOOGLE_JAVA_FORMAT \"false\"", "V": [ "GOOGLE_JAVA_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 32, "Host": ":", "Starttime": 1797976804.194, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GRAPHQL_PRETTIER \"false\"", "V": [ "GRAPHQL_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 33, "Host": ":", "Starttime": 1797976804.240, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase GROOVY \"false\"", "V": [ "GROOVY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 34, "Host": ":", "Starttime": 1797976804.245, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML \"false\"", "V": [ "HTML" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 35, "Host": ":", "Starttime": 1797976804.292, "JobRuntime": 0.043, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase HTML_PRETTIER \"false\"", "V": [ "HTML_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 36, "Host": ":", "Starttime": 1797976804.300, "JobRuntime": 0.049, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVA \"false\"", "V": [ "JAVA" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 37, "Host": ":", "Starttime": 1797976804.340, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_ES \"false\"", "V": [ "JAVASCRIPT_ES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 38, "Host": ":", "Starttime": 1797976804.354, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JAVASCRIPT_PRETTIER \"false\"", "V": [ "JAVASCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 39, "Host": ":", "Starttime": 1797976804.395, "JobRuntime": 0.562, "Send": 0, "Receive": 5811, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSCPD \"false\"", "V": [ "JSCPD" ], "Stdout": "2026-12-22 22:00:04 [INFO]   Linting JSCPD items...\u000a2026-12-22 22:00:04 [INFO]   JSCPD linted successfully\u000a2026-12-22 22:00:04 [INFO]   Command stdout for JSCPD:\u000a------\u000a\u001b[90mNo duplicates found.\u001b[39m\u000a\u001b[90m┌──────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐\u001b[39m\u000a\u001b[90m│\u001b[39m\u001b[31m Format   \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Files analyzed \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Total lines \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Total tokens \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Clones found \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Duplicated lines \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Duplicated tokens \u001b[39m\u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m bash     \u001b[90m│\u001b[39m 9              \u001b[90m│\u001b[39m 694         \u001b[90m│\u001b[39m 2543         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m less     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 43          \u001b[90m│\u001b[39m 98           \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m markdown \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 231         \u001b[90m│\u001b[39m 2772         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m perl     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 168         \u001b[90m│\u001b[39m 662          \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m python   \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 298         \u001b[90m│\u001b[39m 1469         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m text     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 70          \u001b[90m│\u001b[39m 136          \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m yaml     \u001b[90m│\u001b[39m 2              \u001b[90m│\u001b[39m 366         \u001b[90m│\u001b[39m 2368         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m \u001b[1mTotal:\u001b[22m   \u001b[90m│\u001b[39m 16             \u001b[90m│\u001b[39m 1870        \u001b[90m│\u001b[39m 10048        \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m└──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘\u001b[39m\u000a\u001b[90mFound 0 clones.\u001b[39m\u000a\u001b[90mtime: 40.498ms\u001b[39m\u000a------\u000a2026-12-22 22:00:04 [INFO]   Command stderr for JSCPD:\u000a------\u000aUsing config from /action/lib/.automation/.jscpd.json\u000a------\u000a", "Stderr": "" }
+{ "Seq": 40, "Host": ":", "Starttime": 1797976804.407, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON \"false\"", "V": [ "JSON" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 41, "Host": ":", "Starttime": 1797976804.459, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSON_PRETTIER \"false\"", "V": [ "JSON_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 42, "Host": ":", "Starttime": 1797976804.511, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC \"false\"", "V": [ "JSONC" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 43, "Host": ":", "Starttime": 1797976804.567, "JobRuntime": 0.054, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSONC_PRETTIER \"false\"", "V": [ "JSONC_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 44, "Host": ":", "Starttime": 1797976804.626, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX \"false\"", "V": [ "JSX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 45, "Host": ":", "Starttime": 1797976804.683, "JobRuntime": 0.065, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase JSX_PRETTIER \"false\"", "V": [ "JSX_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 46, "Host": ":", "Starttime": 1797976804.755, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KOTLIN \"false\"", "V": [ "KOTLIN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 47, "Host": ":", "Starttime": 1797976804.812, "JobRuntime": 0.060, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase KUBERNETES_KUBECONFORM \"false\"", "V": [ "KUBERNETES_KUBECONFORM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 48, "Host": ":", "Starttime": 1797976804.878, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LATEX \"false\"", "V": [ "LATEX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 49, "Host": ":", "Starttime": 1797976804.931, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase LUA \"false\"", "V": [ "LUA" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 50, "Host": ":", "Starttime": 1797976804.963, "JobRuntime": 0.049, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN \"false\"", "V": [ "MARKDOWN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 51, "Host": ":", "Starttime": 1797976804.983, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase MARKDOWN_PRETTIER \"false\"", "V": [ "MARKDOWN_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 52, "Host": ":", "Starttime": 1797976805.018, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase NATURAL_LANGUAGE \"false\"", "V": [ "NATURAL_LANGUAGE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 53, "Host": ":", "Starttime": 1797976805.035, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase OPENAPI \"false\"", "V": [ "OPENAPI" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 54, "Host": ":", "Starttime": 1797976805.070, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PERL \"false\"", "V": [ "PERL" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 55, "Host": ":", "Starttime": 1797976805.087, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_BUILTIN \"false\"", "V": [ "PHP_BUILTIN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 56, "Host": ":", "Starttime": 1797976805.121, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPCS \"false\"", "V": [ "PHP_PHPCS" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 57, "Host": ":", "Starttime": 1797976805.141, "JobRuntime": 0.045, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PHPSTAN \"false\"", "V": [ "PHP_PHPSTAN" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 58, "Host": ":", "Starttime": 1797976805.172, "JobRuntime": 0.049, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PHP_PSALM \"false\"", "V": [ "PHP_PSALM" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 59, "Host": ":", "Starttime": 1797976805.191, "JobRuntime": 0.049, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase POWERSHELL \"false\"", "V": [ "POWERSHELL" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 60, "Host": ":", "Starttime": 1797976805.227, "JobRuntime": 0.773, "Send": 0, "Receive": 117, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PRE_COMMIT \"false\"", "V": [ "PRE_COMMIT" ], "Stdout": "2026-12-22 22:00:05 [INFO]   Linting PRE_COMMIT items...\u000a2026-12-22 22:00:05 [INFO]   PRE_COMMIT linted successfully\u000a", "Stderr": "" }
+{ "Seq": 61, "Host": ":", "Starttime": 1797976805.244, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PROTOBUF \"false\"", "V": [ "PROTOBUF" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 62, "Host": ":", "Starttime": 1797976805.296, "JobRuntime": 0.048, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_BLACK \"false\"", "V": [ "PYTHON_BLACK" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 63, "Host": ":", "Starttime": 1797976805.349, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_PYLINT \"false\"", "V": [ "PYTHON_PYLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 64, "Host": ":", "Starttime": 1797976805.417, "JobRuntime": 0.119, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_FLAKE8 \"false\"", "V": [ "PYTHON_FLAKE8" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 65, "Host": ":", "Starttime": 1797976805.543, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_ISORT \"false\"", "V": [ "PYTHON_ISORT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 66, "Host": ":", "Starttime": 1797976805.603, "JobRuntime": 0.049, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_MYPY \"false\"", "V": [ "PYTHON_MYPY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 67, "Host": ":", "Starttime": 1797976805.657, "JobRuntime": 0.050, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF \"false\"", "V": [ "PYTHON_RUFF" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 68, "Host": ":", "Starttime": 1797976805.714, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase PYTHON_RUFF_FORMAT \"false\"", "V": [ "PYTHON_RUFF_FORMAT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 69, "Host": ":", "Starttime": 1797976805.771, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase R \"false\"", "V": [ "R" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 70, "Host": ":", "Starttime": 1797976805.829, "JobRuntime": 0.056, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RENOVATE \"false\"", "V": [ "RENOVATE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 71, "Host": ":", "Starttime": 1797976805.891, "JobRuntime": 0.059, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUBY \"false\"", "V": [ "RUBY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 72, "Host": ":", "Starttime": 1797976805.956, "JobRuntime": 0.056, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2015 \"false\"", "V": [ "RUST_2015" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 73, "Host": ":", "Starttime": 1797976806.006, "JobRuntime": 0.055, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2018 \"false\"", "V": [ "RUST_2018" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 74, "Host": ":", "Starttime": 1797976806.017, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2021 \"false\"", "V": [ "RUST_2021" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 75, "Host": ":", "Starttime": 1797976806.066, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_2024 \"false\"", "V": [ "RUST_2024" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 76, "Host": ":", "Starttime": 1797976806.075, "JobRuntime": 0.047, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase RUST_CLIPPY \"false\"", "V": [ "RUST_CLIPPY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 77, "Host": ":", "Starttime": 1797976806.118, "JobRuntime": 0.056, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SCALAFMT \"false\"", "V": [ "SCALAFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 78, "Host": ":", "Starttime": 1797976806.130, "JobRuntime": 0.053, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SHELL_SHFMT \"false\"", "V": [ "SHELL_SHFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 79, "Host": ":", "Starttime": 1797976806.183, "JobRuntime": 0.050, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_LINT \"false\"", "V": [ "SNAKEMAKE_LINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 80, "Host": ":", "Starttime": 1797976806.188, "JobRuntime": 0.055, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SNAKEMAKE_SNAKEFMT \"false\"", "V": [ "SNAKEMAKE_SNAKEFMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 81, "Host": ":", "Starttime": 1797976806.239, "JobRuntime": 0.828, "Send": 0, "Receive": 127, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SPELL_CODESPELL \"false\"", "V": [ "SPELL_CODESPELL" ], "Stdout": "2026-12-22 22:00:06 [INFO]   Linting SPELL_CODESPELL items...\u000a2026-12-22 22:00:07 [INFO]   SPELL_CODESPELL linted successfully\u000a", "Stderr": "" }
+{ "Seq": 82, "Host": ":", "Starttime": 1797976806.249, "JobRuntime": 0.056, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase STATES \"false\"", "V": [ "STATES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 83, "Host": ":", "Starttime": 1797976806.311, "JobRuntime": 0.058, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase SQLFLUFF \"false\"", "V": [ "SQLFLUFF" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 84, "Host": ":", "Starttime": 1797976806.376, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_FMT \"false\"", "V": [ "TERRAFORM_FMT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 85, "Host": ":", "Starttime": 1797976806.432, "JobRuntime": 0.052, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAFORM_TFLINT \"false\"", "V": [ "TERRAFORM_TFLINT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 86, "Host": ":", "Starttime": 1797976806.490, "JobRuntime": 0.058, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TERRAGRUNT \"false\"", "V": [ "TERRAGRUNT" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 87, "Host": ":", "Starttime": 1797976806.553, "JobRuntime": 0.036, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TRIVY \"false\"", "V": [ "TRIVY" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 88, "Host": ":", "Starttime": 1797976806.595, "JobRuntime": 0.055, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TSX \"false\"", "V": [ "TSX" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 89, "Host": ":", "Starttime": 1797976806.656, "JobRuntime": 0.046, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_ES \"false\"", "V": [ "TYPESCRIPT_ES" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 90, "Host": ":", "Starttime": 1797976806.706, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase TYPESCRIPT_PRETTIER \"false\"", "V": [ "TYPESCRIPT_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 91, "Host": ":", "Starttime": 1797976806.743, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE \"false\"", "V": [ "VUE" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 92, "Host": ":", "Starttime": 1797976806.780, "JobRuntime": 0.033, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase VUE_PRETTIER \"false\"", "V": [ "VUE_PRETTIER" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 93, "Host": ":", "Starttime": 1797976806.818, "JobRuntime": 0.051, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase XML \"false\"", "V": [ "XML" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 94, "Host": ":", "Starttime": 1797976806.876, "JobRuntime": 0.074, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML \"false\"", "V": [ "YAML" ], "Stdout": "", "Stderr": "" }
+{ "Seq": 95, "Host": ":", "Starttime": 1797976806.960, "JobRuntime": 0.113, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "CREATE_LOG_FILE=false LintCodebase YAML_PRETTIER \"false\"", "V": [ "YAML_PRETTIER" ], "Stdout": "", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-ANSIBLE.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.840, "JobRuntime": 5.012, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "ansible-lint -c /action/lib/.automation/.ansible-lint.yml # ''", "V": [ "/github/workspace" ], "Stdout": "", "Stderr": "/usr/local/lib/python3.14/tempfile.py:484: ResourceWarning: Implicitly cleaning up <HTTPError 304: 'Not Modified'>\u000a  _warnings.warn(self.warn_message, ResourceWarning)\u000a" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-BIOME_FORMAT.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.905, "JobRuntime": 0.118, "Send": 0, "Receive": 42, "Exitval": 0, "Signal": 0, "Command": "biome format --error-on-warnings --no-errors-on-unmatched /github/workspace", "V": [ "/github/workspace" ], "Stdout": "Checked 0 files in 2ms. No fixes applied.\u000a", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-BIOME_LINT.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.906, "JobRuntime": 0.117, "Send": 0, "Receive": 46, "Exitval": 0, "Signal": 0, "Command": "biome lint --error-on-warnings --no-errors-on-unmatched /github/workspace", "V": [ "/github/workspace" ], "Stdout": "Checked 0 files in 1514µs. No fixes applied.\u000a", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-CHECKOV.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976802.910, "JobRuntime": 5.490, "Send": 0, "Receive": 87, "Exitval": 0, "Signal": 0, "Command": "checkov --config-file /action/lib/.automation/.checkov.yaml --directory /github/workspace", "V": [ "/github/workspace" ], "Stdout": "github_actions scan results:\u000a\u000aPassed checks: 88, Failed checks: 0, Skipped checks: 0\u000a\u000a\u000a", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-GITLEAKS.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976803.941, "JobRuntime": 0.058, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "gitleaks directory --no-banner --redact --config /action/lib/.automation/.gitleaks.toml --verbose /github/workspace/requirements.txt", "V": [ "/github/workspace/requirements.txt" ], "Stdout": "", "Stderr": "\u001b[90m10:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mscanned ~75 bytes (75 bytes) in 2.91ms\u001b[0m\u000a\u001b[90m10:00PM\u001b[0m \u001b[32mINF\u001b[0m \u001b[1mno leaks found\u001b[0m\u000a" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-GIT_MERGE_CONFLICT_MARKERS.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976804.036, "JobRuntime": 0.020, "Send": 0, "Receive": 63, "Exitval": 0, "Signal": 0, "Command": "git-merge-conflict-markers /github/workspace/requirements.txt", "V": [ "/github/workspace/requirements.txt" ], "Stdout": "No merge conflicts found in /github/workspace/requirements.txt\u000a", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-JSCPD.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976804.719, "JobRuntime": 0.138, "Send": 0, "Receive": 5512, "Exitval": 0, "Signal": 0, "Command": "jscpd --config /action/lib/.automation/.jscpd.json /github/workspace", "V": [ "/github/workspace" ], "Stdout": "\u001b[90mNo duplicates found.\u001b[39m\u000a\u001b[90m┌──────────┬────────────────┬─────────────┬──────────────┬──────────────┬──────────────────┬───────────────────┐\u001b[39m\u000a\u001b[90m│\u001b[39m\u001b[31m Format   \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Files analyzed \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Total lines \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Total tokens \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Clones found \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Duplicated lines \u001b[39m\u001b[90m│\u001b[39m\u001b[31m Duplicated tokens \u001b[39m\u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m bash     \u001b[90m│\u001b[39m 9              \u001b[90m│\u001b[39m 694         \u001b[90m│\u001b[39m 2543         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m less     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 43          \u001b[90m│\u001b[39m 98           \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m markdown \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 231         \u001b[90m│\u001b[39m 2772         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m perl     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 168         \u001b[90m│\u001b[39m 662          \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m python   \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 298         \u001b[90m│\u001b[39m 1469         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m text     \u001b[90m│\u001b[39m 1              \u001b[90m│\u001b[39m 70          \u001b[90m│\u001b[39m 136          \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m yaml     \u001b[90m│\u001b[39m 2              \u001b[90m│\u001b[39m 366         \u001b[90m│\u001b[39m 2368         \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m├──────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤\u001b[39m\u000a\u001b[90m│\u001b[39m \u001b[1mTotal:\u001b[22m   \u001b[90m│\u001b[39m 16             \u001b[90m│\u001b[39m 1870        \u001b[90m│\u001b[39m 10048        \u001b[90m│\u001b[39m 0            \u001b[90m│\u001b[39m 0 (0.00%)        \u001b[90m│\u001b[39m 0 (0.00%)         \u001b[90m│\u001b[39m\u000a\u001b[90m└──────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘\u001b[39m\u000a\u001b[90mFound 0 clones.\u001b[39m\u000a\u001b[90mtime: 40.498ms\u001b[39m\u000a", "Stderr": "Using config from /action/lib/.automation/.jscpd.json\u000a" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-PRE_COMMIT.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976805.544, "JobRuntime": 0.369, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "pre-commit run --config /action/lib/.automation/.pre-commit-config.yaml --from-ref 13ab265a025606f80d91562af2087ec8eb06699a --to-ref cf7dfc639172ba4231e78bced33bd3bde0cd179c # ''", "V": [ "/github/workspace" ], "Stdout": "", "Stderr": "" }
+
+=== super-linter-output/super-linter/super-linter-worker-results-SPELL_CODESPELL.json ===
+{ "Seq": 1, "Host": ":", "Starttime": 1797976806.612, "JobRuntime": 0.295, "Send": 0, "Receive": 0, "Exitval": 0, "Signal": 0, "Command": "codespell --config /action/lib/.automation/.codespellrc /github/workspace/requirements.txt", "V": [ "/github/workspace/requirements.txt" ], "Stdout": "", "Stderr": "" }
